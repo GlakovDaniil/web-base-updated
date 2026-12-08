@@ -1,9 +1,5 @@
 export function mock(ms: number): Promise<number> {
-  return new Promise((resolve) => {
-    setTimeout(() => {
-      resolve(ms);
-    }, ms);
-  });
+  return new Promise((resolve) => setTimeout(() => resolve(ms), ms));
 }
 
 export function getData(): Promise<number[]> {
