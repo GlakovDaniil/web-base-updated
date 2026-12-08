@@ -11,11 +11,9 @@ export function getData(): Promise<number[]> {
 }
 
 export async function catchException(): Promise<string | undefined> {
-  try {
-    await Promise.reject(new Error('my error'));
-  } catch (err) {
-    if (err instanceof Error) {
-      return err.message;
+    try {
+        await Promise.reject(new Error('my error'));
+    } catch (err) {
+        return (err as Error).message;
     }
-  }
 }
